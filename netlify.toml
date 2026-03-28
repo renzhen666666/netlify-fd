@@ -1,0 +1,18 @@
+[build]
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# 将所有请求路由到代理函数
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/proxy"
+  status = 200
+  force = true
+
+# 处理带有路径的请求
+[[redirects]]
+  from = "/"
+  to = "/.netlify/functions/proxy"
+  status = 200
